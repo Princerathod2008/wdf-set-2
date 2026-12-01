@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Rental & Billing Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="page-header">
+        <h1>Equipment Rental & Billing Management</h1>
+        <p>Prepare equipment rentals and calculate estimated charges</p>
+    </header>
+
+    <main class="container">
+        <section class="panel">
+    <h2>Add New Rental</h2>
+ <form id="rentalForm" novalidate>
+   <div class="form-grid">      
+    <div class="form-group">
+    <label for="customerName">Customer Name</label>
+    <input type="text" id="customerName" placeholder="Enter customer name">
+  <small class="error" id="nameError"></small>
+    </div>
+    <div class="form-group">
+    <label for="mobile">Mobile Number</label>
+     <input type="tel" id="mobile" placeholder="10-digit mobile number" maxlength="10">
+     <small class="error" id="mobileError"></small>
+      </div>
+
+  <div class="form-group">
+     <label for="days">Rental Days (1 to 7)</label>
+      <input type="number" id="days" min="1" max="7" step="1" placeholder="Enter rental days">
+      <small class="error" id="daysError"></small>
+                    </div>
+
+    <div class="form-group">
+       <label for="equipment">Equipment</label>
+         <select id="equipment">
+         <option value="">-- Select Equipment --</option>
+         <option value="Camera">Camera (Rs. 400/day)</option>
+       <option value="Projector">Projector (Rs. 300/day)</option>
+           <option value="Speaker">Speaker (Rs. 200/day)</option>
+       </select>
+       <small class="error" id="equipmentError"></small>
+       </div>
+     </div>
+
+    <fieldset class="delivery-group">
+   <legend>Delivery Option</legend>
+      <label><input type="radio" name="delivery" value="Self Pickup"> Self Pickup</label>
+     <label><input type="radio" name="delivery" value="Home Delivery"> Home Delivery (+ Rs. 100)</label>
+     <small class="error" id="deliveryError"></small>
+    </fieldset>
+      <div class="policy-group">
+       <label>
+           <input type="checkbox" id="policy">
+           I accept the rental policy.
+       </label>
+       <small class="error" id="policyError"></small>
+        </div>
+
+     <div class="button-group">
+              <button type="submit" class="btn primary">Add Rental</button>
+      <button type="reset" class="btn secondary">Reset</button>
+          </div>
+      <p id="successMessage" class="success" role="status"></p>
+        </form>
+        </section>
+        <section class="panel">
+        <h2>Active Rentals</h2>
+        <div class="summary">
+        <div class="summary-card">
+        <span>Active Rentals</span>
+            <strong id="activeCount">0</strong>
+        </div>
+    <div class="summary-card">
+        <span>Grand Total</span>
+        <strong id="grandTotal">Rs. 0</strong>
+        </div>
+    </div>
+    <div class="table-wrapper">
+      <table>
+      <thead>
+          <tr>
+              <th>Customer</th>
+              <th>Equipment</th>
+              <th>Days</th>       
+           <th>Delivery</th>
+              <th>Charge</th>
+              <th>Action</th>
+                        </tr>
+               </thead>
+           <tbody id="rentalTableBody">
+           <tr id="emptyRow">
+          <td colspan="6" class="empty">No rentals added yet.</td>
+         </tr>
+           </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>WEB APPLICATION DEVELOPMENT – ITUE203 | Practical Examination Set-B</footer>
+    <script src="script.js"></script>
+</body>
+</html>
